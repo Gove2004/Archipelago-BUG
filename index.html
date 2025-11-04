@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Archipelago - Bug Universe God</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Archipelago - Bug Universe God</h1>
+      
+      <div class="controls">
+        <label>API Base: <input id="apiBase" type="text" value="https://api.kkyyxx.xyz/v1/chat/completions" placeholder="API Base URL（可编辑）" /></label>
+        <label>Model: <input id="modelInput" type="text" value="gpt-5" placeholder="模型名（可修改）" /></label>
+        <label>API Key: <input id="apiKey" type="password" placeholder="sk-...（前端直接调用会暴露密钥，建议使用代理）" /></label>
+      </div>
+    </header>
+
+    <noscript>
+      <div class="noscript-banner">此页面需要启用 JavaScript 才能正常运行。请在浏览器设置中启用 JavaScript，然后刷新页面。</div>
+    </noscript>
+
+    <main>
+
+      <section class="elements">
+        <h2>元素集</h2>
+        <div id="elementsList" class="list"></div>
+        <p class="hint">将元素拖动到合成槽位中，或点击即可选取。</p>
+      </section>
+
+      <section class="combiner">
+        
+        <h2>工作台</h2>
+        <div class="slots">
+          <div class="slot" id="slotA" data-slot="A">
+            <div class="slotHeader">合成槽 A</div>
+            <div class="slotContent"><span class="slotEmpty">—</span></div>
+          </div>
+          <div class="slot" id="slotB" data-slot="B">
+            <div class="slotHeader">合成槽 B</div>
+            <div class="slotContent"><span class="slotEmpty">—</span></div>
+          </div>
+        </div>
+
+        <div class="slots">
+            <div class="slot" id="dropSlot">
+                <div class="slotHeader">垃圾槽</div>
+                <div class="slotContent"><span class="slotEmpty">—</span></div>
+            </div>
+
+            <div class="slot" id="storySlot">
+                <div class="slotHeader">提交槽</div>
+                <div class="slotContent"><span class="slotEmpty">—</span></div>
+            </div>
+        </div>
+
+        <div class="all-actions">
+          <button id="clearSel">清空槽位</button>
+          <button id="combineBtn">合成元素</button>
+          <button id="resetStory">重置故事</button>
+          <button id="submitElement">开始续写</button>
+          <button id="playStory">朗读故事</button>
+        </div>
+
+        <section class="result-section" id="resultSection">
+            <div id="resultBox">尚未合成</div>
+        </section>
+
+        <div class="hint">合成结果会在此显示。</div>
+      </section>
+
+      <section class="story-area" id="storyArea">
+        <h2>故事线</h2>
+        
+        <textarea id="storyBox" rows="10" placeholder="当前故事会在此显示并可编辑..."></textarea>
+        <div class="story-actions">
+          
+        </div>
+        <div class="hint">提交续写会被追加到现有故事末尾；你也可以手动编辑后保存。</div>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

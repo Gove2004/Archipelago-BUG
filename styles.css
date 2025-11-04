@@ -1,0 +1,135 @@
+*{box-sizing:border-box;font-family:Segoe UI, Roboto, "Microsoft YaHei", Arial, sans-serif}
+body{margin:0;background:#0f1724;color:#e6eef8;-webkit-font-smoothing:antialiased}
+.app{width:100%;height:100vh;margin:0;padding:20px;background:linear-gradient(180deg,#081226 0%, #07121a 100%);border-radius:0;box-shadow:none;overflow-x:hidden}
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:20px}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:1080px}
+.controls input{padding:8px;border-radius:6px;border:1px solid rgba(255,255,255,0.01);background:rgba(255,255,255,0.02);color:inherit;min-width:240px}
+.controls .note{font-size:13px;color:#cfe9ff}
+
+/* Desktop-focused percentage layout to avoid overflow: left 36%, middle 36%, right 28% */
+/* narrower desktop columns to avoid overflow: left 28%, middle 44%, right 28% */
+/* three-column desktop layout (narrower center) */
+/* two-column layout: left elements list, right stacked workspace */
+/* three-column layout: left elements, middle combiner, right story */
+.app{width:100%;height:100vh;margin:0;padding:20px;background:linear-gradient(180deg,#081226 0%, #07121a 100%);border-radius:0;box-shadow:none;overflow-x:hidden}
+main{display:grid;grid-template-columns:32% 36% 32%;gap:12px;margin-top:14px;align-items:start;height:calc(100% - 76px);min-height:0;max-width:100%}
+/* allow grid children to shrink below their content width to avoid overflow */
+.elements, .combiner, .story-area{min-width:0;height:100%}
+.combiner{display:flex;flex-direction:column;gap:12px;height:100%;overflow:auto}
+section{background:rgba(255,255,255,0.02);padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+.list{display:flex;flex-wrap:wrap;gap:10px;padding-top:10px;max-height:calc(100% - 140px);overflow:auto;padding-bottom:8px}
+.elem{padding:10px 12px;border-radius:8px;cursor:grab;border:1px solid rgba(255,255,255,0.04);transition:transform .18s ease, box-shadow .18s ease, opacity .18s ease;flex:0 0 auto;min-width:96px;background:linear-gradient(180deg,#0f2940,#0b2436)}
+.elem.small{padding:8px 10px;min-width:82px}
+.elem:active{cursor:grabbing}
+.elem:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(16,40,80,0.5)}
+.elem[draggable="true"]{user-select:none}
+.elem.selected{outline:2px solid #7ee787}
+.hint{font-size:12px;color:#9bb8da;margin-top:8px}
+
+.slots{display:flex;gap:12px;justify-content:center;margin-bottom:10px}
+.slot{flex:1;min-height:110px;border-radius:10px;border:2px dashed rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.008));transition:box-shadow .18s ease, transform .18s ease}
+.slot.dragover{box-shadow:0 12px 30px rgba(60,120,240,0.12);transform:translateY(-4px);border-color:rgba(124,180,255,0.35)}
+.slot .slotName{margin-top:8px;color:#cfe9ff;font-weight:600}
+
+/* slot content (rendered element card inside slot) */
+.slot .slotHeader{font-size:13px;color:#9fb6d9;margin-bottom:8px}
+.slot .slotContent{width:100%;display:flex;align-items:center;justify-content:center;min-height:72px}
+.slot .slotContent .slotCard{width:100%;padding:8px;border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));display:flex;flex-direction:column;gap:6px;border:1px solid rgba(255,255,255,0.03)}
+.slot .slotContent .slotCard .name{font-weight:700;display:flex;align-items:center;justify-content:space-between}
+.slot .slotContent .slotCard .meta{font-size:12px;color:#9fb6d9}
+.slot .slotContent .slotEmpty{color:#9fb6d9;font-weight:700}
+
+
+.all-actions{display:flex;gap:10px;justify-content:flex-end;align-items:center}
+.all-actions button{padding:8px 12px;flex:1;min-width:0;min-height:64px}
+.all-actions{gap:8px}
+button{padding:10px 14px;border-radius:10px;border:none;background:linear-gradient(90deg,#2b6be6,#1e4ed8);color:white;cursor:pointer;box-shadow:0 6px 18px rgba(26,70,161,0.18);transition:transform .12s ease}
+button:hover{transform:translateY(-3px)}
+button[disabled]{opacity:0.45;cursor:not-allowed;transform:none}
+
+.result-section{height:100%;display:flex;flex-direction:column}
+.result-inner{height:100%;flex:1;display:flex;flex-direction:column}
+.result-inner #resultBox{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:16px;border-radius:10px;min-height:220px;overflow:auto;border-left:6px solid rgba(255,255,255,0.02);word-break:break-word;white-space:pre-wrap;}
+
+/* details card inside result box */
+.detail-card{display:flex;flex-direction:column;gap:8px}
+.detail-card .top{display:flex;align-items:center;justify-content:space-between}
+.detail-card .desc{color:#cfe9ff}
+.detail-card .components{font-size:13px;color:#9fb6d9}
+.detail-card .rarity-num{font-size:12px;color:#ffd;opacity:0.9}
+
+/* rules area below main */
+.rules{grid-column:1 / -1;margin-top:14px;background:rgba(255,255,255,0.01);padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);max-height:28vh;overflow:auto}
+.rules h2{margin-top:0}
+
+/* story area styling (placed in right column of main grid) */
+.story-area{display:flex;flex-direction:column;gap:12px;height:100%;overflow:auto}
+.story-area{margin-top:0;background:rgba(255,255,255,0.01);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column;gap:8px;height:100%;overflow:auto}
+.story-area textarea#storyBox{width:100%;min-height:80%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.01);color:inherit;resize:vertical}
+.story-actions{display:flex;gap:10px;justify-content:flex-end}
+.story-actions button{padding:8px 12px;border-radius:8px}
+
+/* rarity border colors on result section */
+.result-section.common .result-inner #resultBox{border-left-color:#34c759} /* green */
+.result-section.uncommon .result-inner #resultBox{border-left-color:#2ed6d6} /* teal */
+.result-section.rare .result-inner #resultBox{border-left-color:#4aa3ff} /* blue */
+.result-section.epic .result-inner #resultBox{border-left-color:#9b59ff} /* purple */
+.result-section.legendary .result-inner #resultBox{border-left-color:#ffb400} /* gold */
+
+.world{white-space:pre-wrap;color:#cfe9ff;max-height:420px;overflow:auto;padding:8px}
+
+.particle-anim{position:relative;overflow:hidden}
+.particle-anim::after{content:'';position:absolute;left:50%;top:50%;width:12px;height:12px;background:radial-gradient(circle,#fff8 0%,rgba(255,255,255,0) 60%);transform:translate(-50%,-50%) scale(0);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s}
+.particle-anim.play::after{transform:translate(-50%,-50%) scale(14);opacity:0.12}
+
+/* flying clone animation helper */
+.flying-clone{position:fixed;z-index:9999;pointer-events:none;transition:transform .7s cubic-bezier(.2,.9,.2,1),opacity .45s;will-change:transform,opacity}
+
+/* small particle burst */
+.particle{position:fixed;border-radius:50%;pointer-events:none;z-index:10000;opacity:1}
+@keyframes particleMove{to{transform:translate(var(--dx),var(--dy)) scale(0.3);opacity:0}}
+
+/* result badge */
+.badge{display:inline-block;padding:4px 8px;border-radius:999px;font-size:12px;font-weight:700;color:#071428;margin-left:8px}
+.badge.common{background:#34c759;color:#05210a}
+.badge.uncommon{background:#2ed6d6;color:#042526}
+.badge.rare{background:#4aa3ff;color:#05233f}
+.badge.epic{background:#9b59ff;color:#2b163f}
+.badge.legendary{background:#ffb400;color:#2b1a00}
+
+/* element panel rarity accents (left accent bar + subtle bg) */
+.elem.common{border-left:6px solid #34c759;background:linear-gradient(180deg,#062816,#083225)}
+.elem.uncommon{border-left:6px solid #2ed6d6;background:linear-gradient(180deg,#063234,#063737)}
+.elem.rare{border-left:6px solid #4aa3ff;background:linear-gradient(180deg,#07223e,#0b2e4c)}
+.elem.epic{border-left:6px solid #9b59ff;background:linear-gradient(180deg,#2f1f3b,#3a2448)}
+.elem.legendary{border-left:6px solid #ffb400;background:linear-gradient(180deg,#3b2a08,#4a3510)}
+
+/* ensure pre in result wraps instead of causing horizontal overflow */
+.result-inner #resultBox pre{white-space:pre-wrap;word-break:break-word}
+
+/* focused element in list (clicked / shown) */
+.elem.focused{box-shadow:0 12px 30px rgba(80,120,200,0.18);transform:translateY(-6px)}
+
+/* element small id label */
+.elem .meta{display:block;font-size:11px;color:#9fb6d9;margin-top:6px;opacity:0.9}
+
+.sound-controls{display:flex;gap:10px;align-items:center}
+.sound-controls input[type="range"]{width:110px}
+
+/* responsive adjustments - still desktop-first but avoids overflow */
+
+@media(max-width:1300px){
+	main{grid-template-columns:30% 30% 30%}
+	.world{max-height:260px}
+}
+@media(max-width:1000px){
+	main{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+	main{grid-template-columns:1fr}
+	.slots{flex-direction:column;gap:8px}
+	.slot{min-height:90px}
+	.list{max-height:320px}
+	.app{padding:12px}
+}

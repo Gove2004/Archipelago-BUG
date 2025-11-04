@@ -1,0 +1,9 @@
+{
+  "elements": [
+    {"name":"水","id":"water","rarity":0.01,"description":"最初的水…"},
+    {"name":"火","id":"fire","rarity":0.01,"description":"最初的火…"},
+    {"name":"风","id":"wind","rarity":0.01,"description":"最初的风…"},
+    {"name":"土","id":"earth","rarity":0.01,"description":"最初的土…"}
+  ],
+  "initialStory": "他嘲笑路人皆是痴愚哲学的句子迅速消散在风里他依靠在岩石上独自叹息岩石却回应了他的疑虑自此之后他便彻底失心对一块石头争辩真理日渐消瘦，日渐惊奇在可预见的未来里疯子死于与石的对话"
+}
